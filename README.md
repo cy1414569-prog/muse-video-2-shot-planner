@@ -1,8 +1,22 @@
+![Muse Video 2 Shot Planner](cover.png)
+
+[Open the planner](https://cy1414569-prog.github.io/muse-video-2-shot-planner/) | [中文指南](README.zh-CN.md) | [10 story templates](stories.mjs)
+
+![Node](https://img.shields.io/badge/Node.js-20%2B-356047) ![License](https://img.shields.io/badge/license-MIT-555) ![Unit tests](https://img.shields.io/badge/local%20tests-4%20passed%20at%20v1.0.0-356047) [![Release](https://img.shields.io/github/v/release/cy1414569-prog/muse-video-2-shot-planner)](https://github.com/cy1414569-prog/muse-video-2-shot-planner/releases)
+
 # Muse Video 2 Shot Planner
 
 Plan a short video before spending time on renders. Write one JSON shot list and get two files: a timed Markdown prompt sheet and SRT captions for your editor. Runs offline with Node.js 20+ and no packages or API key.
 
-## Try it in a minute
+## Browser editor
+
+Pick a story from **Examples** or import a JSON shot list. Click a colored segment to edit it. Change one duration and all later timestamps shift together. Use **Save JSON** to keep an editable copy before leaving; edits live only in this tab. Download **Prompts** for a shot sheet or **SRT** for your editor.
+
+![Night train example in the browser editor](preview.png)
+
+Try *Night train* for a suspense reveal, *Glass & citrus* for a product spot, or *Folded forest* for stop motion. The editor and CLI share the same timing code. To run the editor locally with Python 3, start `python -m http.server 8000 --bind 127.0.0.1` from the extracted folder and open http://127.0.0.1:8000/.
+
+## Command line
 
 Download the repository ZIP, extract it and open a terminal in the folder. Run:
 
