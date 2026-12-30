@@ -1,6 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { plan } from './planner.mjs';
+import stories from './stories.mjs';
+
+test('all ten templates produce prompts and timed subtitles', () => {
+  assert.equal(new Set(stories.map(s => s.title)).size, 10);
+  for (const { shots } of stories) {
+    assert.equal(plan(shots).match(/^## Shot /gm).length, shots.length);
+    assert.match(plan(shots, 'srt'), /^1\n00:00:00,000 --> /);
+  }
+});
 
 test('silent shots leave real gaps without skipping cue numbers', () => {
   const shot = { seconds: 1.25, action: 'Pan', caption: 'Go' };

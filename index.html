@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muse Video 2 Shot Planner</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f6f2;color:#20231f;font:15px Arial,sans-serif}
+main,nav{width:min(1152px,93%);margin:auto}
+header{background:#19221f;color:white}
+nav,.row,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+nav{min-height:68px;padding:12px 0;font-size:18px}
+nav b:before{content:"";display:inline-block;width:25px;height:20px;vertical-align:middle;background:repeating-linear-gradient(120deg,#c1fa78 0 5px,transparent 5px 8px);margin-right:10px}
+a{color:inherit;text-underline-offset:4px}
+nav a{color:#c1fa78;font-size:14px;margin-left:auto}
+h1{font-size:32px;margin:0 auto 0 0}
+.row{margin:28px 0 16px}
+button,select,input,textarea{font:inherit;color:inherit;border:1px solid #cccec7;border-radius:6px;background:white;padding:10px;max-width:100%}
+button,select{font-size:14px;font-weight:600;cursor:pointer}
+button:hover,select:hover{border-color:#465747;background:#eef8e1}
+button:disabled{opacity:.4;cursor:default}
+.primary{background:#c1fa78;border-color:#aadd73}
+#track{display:flex;overflow:auto;gap:4px;margin-bottom:26px}
+#track button{border:none;border-radius:4px;background:#bde1fc;text-align:left;min-width:94px;font:600 14px monospace;padding:16px}
+#track button:nth-child(3n+2){background:#ffbb99}
+#track button:nth-child(3n){background:#d4c6fc}
+#track button[aria-pressed=true]{box-shadow:inset 0 -5px #20231f}
+section{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+h2{font-size:19px;margin:0 auto 0 0}
+.bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:40px}
+label{display:block;font-weight:600;font-size:14px;margin-top:17px}
+input,textarea{display:block;width:100%;font:15px/1.45 Arial;margin-top:6px}
+textarea{resize:vertical}
+article{min-width:0}
+aside{background:#19221f;color:#fcfcfa;border-radius:8px;padding:20px;min-width:0;align-self:start}
+aside button{color:white;background:#293530;border-color:#52615c}
+aside button:hover,aside button[aria-pressed=true]{background:#c1fa78;color:#19221f}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 Consolas,monospace;max-height:360px;overflow:auto;min-height:260px}
+pre b{color:#c1fa78}
+footer{justify-content:space-between;border-top:1px solid #d6d8ce;padding:18px 0;margin-top:28px;font-size:13px}
+#total{font:15px monospace}
+@media(max-width:800px){section{grid-template-columns:1fr}h1{width:100%;font-size:26px}nav{font-size:16px}nav a{margin:0}aside{padding:14px}.row{margin-top:18px}button{padding:9px}}
+</style>
+<header><nav><b>Muse Video 2 / Shot Planner</b><a href="https://muse-video.app/muse-video-2" target="_blank" rel="noopener">Open Muse Video 2 &#8599;</a></nav></header>
+<main>
+<div class="row"><h1 id="title"></h1><span id="total"></span>
+<select id="stories" aria-label="Load example"><option value="">Examples (10)</option></select>
+<button id="load">Import JSON</button><input type="file" accept=".json" id="file" hidden style="display:none">
+<button id="save">Save JSON</button></div>
+<div id="track" aria-label="Timeline"></div>
+<section><article>
+<div class="bar"><h2 id="number"></h2><button id="remove">Delete</button><button id="add" class="primary">+ Add shot</button></div>
+<label>Duration (seconds)<input id="seconds" type="number" min="0.001" step="0.001"></label>
+<label>Action<textarea id="action" rows="3"></textarea></label>
+<label>Camera<input id="camera"></label>
+<label>Sound<input id="sound"></label>
+<label>Caption<input id="caption"></label>
+</article>
+<aside><div class="bar"><h2>Output</h2><button id="md">Prompts</button><button id="srt">SRT</button></div>
+<pre id="preview"></pre>
+<div class="bar"><button id="copy">Copy</button><button id="download">Download</button><span id="notice" role="status"></span></div></aside></section>
+<footer>Local session &middot; No uploads<a href="https://github.com/cy1414569-prog/muse-video-2-shot-planner">Source &amp; docs</a></footer>
+</main>
+<script type="module" src="./editor.mjs"></script>
+</html>

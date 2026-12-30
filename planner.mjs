@@ -1,6 +1,3 @@
-import { readFileSync } from 'node:fs';
-import { pathToFileURL } from 'node:url';
-
 function clock(ms) {
   return new Date(ms).toISOString().slice(11, 23).replace('.', ',');
 }
@@ -32,7 +29,9 @@ export function plan(shots, format = 'md') {
   return blocks.join('\n\n');
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (typeof process !== 'undefined' && process.argv?.[1] &&
+    import.meta.url === (await import('node:url')).pathToFileURL(process.argv[1]).href) {
+  const { readFileSync } = await import('node:fs');
   try {
     const [, , file, format] = process.argv;
     if (!file) throw Error('Usage: node planner.mjs shots.json [md|srt]');
